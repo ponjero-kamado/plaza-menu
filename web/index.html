@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <title>わたしたちの広場 広場</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+  <link rel="stylesheet" href="style.css?v=0.1.0a">
+</head>
+<body>
+  <main id="world">
+    <h1 class="visually-hidden" id="pageTitle">広場</h1>
+    <canvas id="view" aria-hidden="true"></canvas>
+    <nav id="labels" aria-label="広場の建物"></nav>
+  </main>
+
+  <header id="header">
+    <a class="logo" id="logo" href="./">
+      <svg class="logo-blob" viewBox="0 0 260 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H260V50C232 50 226 62 212 80C196 101 168 96 140 97C104 98 74 118 0 118Z" fill="#fff"/></svg>
+      <span id="siteName"></span>
+      <small>広場</small>
+    </a>
+    <nav id="menu" aria-label="ページ"></nav>
+  </header>
+
+  <footer id="footer">
+    <p id="hint">ドラッグで移動、建物を押すと入れます</p>
+    <button type="button" id="listButton">ページ一覧</button>
+  </footer>
+
+  <div id="tools">
+    <div class="zoom">
+      <button type="button" id="zoomIn" aria-label="拡大">＋</button>
+      <button type="button" id="zoomOut" aria-label="縮小">−</button>
+    </div>
+    <canvas id="miniMap" width="232" height="176" aria-hidden="true"></canvas>
+  </div>
+
+  <p id="toast" role="status"></p>
+
+  <dialog id="room" aria-labelledby="roomTitle">
+    <div class="room-bar">
+      <button type="button" id="roomClose"><span aria-hidden="true">←</span> 広場へ戻る</button>
+      <h2 id="roomTitle"></h2>
+      <p id="roomNote"></p>
+      <a id="roomTab" target="_blank" rel="noopener">新しいタブ <span aria-hidden="true">↗</span></a>
+    </div>
+    <div id="roomBody">
+      <p id="roomLoading">読み込んでいます…</p>
+      <div id="roomSoon" hidden>
+        <strong>ただいま準備中です</strong>
+        <p id="roomSoonText"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="list" aria-labelledby="listTitle">
+    <div class="list-head">
+      <h2 id="listTitle">ページ一覧</h2>
+      <button type="button" id="listClose">閉じる</button>
+    </div>
+    <p id="listMessage" hidden>この端末では立体の広場を表示できないため、一覧からお進みください。</p>
+    <ul id="listItems"></ul>
+  </dialog>
+
+  <div id="loading"><span>雪かき中…</span></div>
+
+  <noscript><p class="noscript">この広場を表示するには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+
+  <script src="config.js?v=0.1.0a"></script>
+  <script src="lib/three.plaza.min.js?v=0.1.0"></script>
+  <script src="scene.js?v=0.1.0"></script>
+  <script src="app.js?v=0.1.0"></script>
+</body>
+</html>
