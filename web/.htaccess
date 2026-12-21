@@ -1,0 +1,9 @@
+# 画面のファイルは毎回更新を確認させる（変更したのに古い表示が残らないように）
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

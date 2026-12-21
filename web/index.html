@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
-  <link rel="stylesheet" href="style.css?v=0.1.0a">
+  <link rel="stylesheet" href="style.css?v=0.1.1">
 </head>
 <body>
   <main id="world">
@@ -72,9 +72,10 @@
 
   <noscript><p class="noscript">この広場を表示するには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
 
-  <script src="config.js?v=0.1.0a"></script>
-  <script src="lib/three.plaza.min.js?v=0.1.0"></script>
-  <script src="scene.js?v=0.1.0"></script>
-  <script src="app.js?v=0.1.0"></script>
+  <!-- 設定は毎回最新を読む。config.js を直しても、ここの番号を変える必要はない -->
+  <script>document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');</script>
+  <script src="lib/three.plaza.min.js?v=0.1.1"></script>
+  <script src="scene.js?v=0.1.1"></script>
+  <script src="app.js?v=0.1.1"></script>
 </body>
 </html>
