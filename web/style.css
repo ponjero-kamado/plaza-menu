@@ -215,9 +215,26 @@ dialog::backdrop { background: rgb(23 38 61 / .45); }
 
 #roomBody { position: relative; flex: 1; min-height: 0; background: #e4eef4; }
 #roomBody iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-#roomLoading, #roomSoon { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+#roomLoading, #roomSoon, #roomChoose { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
 #roomSoon strong { font-family: var(--display); font-size: 24px; font-weight: 400; }
 #roomSoon p { margin: 12px 0 0; }
+#roomPick, #roomChooseSelect {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 0 34px 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317263d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  appearance: none;
+  cursor: pointer;
+}
+#roomPick { flex: 0 1 auto; min-width: 0; }
+#roomChoose label { font-family: var(--display); font-size: 20px; margin-bottom: 16px; }
+#roomChooseSelect { width: min(360px, 100%); min-height: 48px; font-size: 16px; }
 
 /* ---------- 一覧 ---------- */
 #list { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); border-radius: 12px; padding: 20px 24px 24px; }
@@ -250,6 +267,7 @@ dialog::backdrop { background: rgb(23 38 61 / .45); }
   #room { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
   .room-bar { flex-wrap: wrap; gap: 6px 10px; padding: calc(6px + env(safe-area-inset-top)) 8px 6px; }
   .room-bar h2 { flex: 1; font-size: 15px; }
+  #roomPick { order: 4; flex: 1 1 100%; font-size: 16px; }
   #roomNote { order: 5; flex-basis: 100%; font-size: 12px; }
   #roomNote:empty { display: none; }
   #roomClose, #roomTab { padding: 0 10px; font-size: 13px; }

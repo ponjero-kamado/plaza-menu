@@ -7,6 +7,18 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const siteName = cfg.siteName || '広場';
 
+  // 開ける行き先の一覧。choices があればその中の URL 入りのもの、なければ url
+  pages.forEach((page) => {
+    page.items = Array.isArray(page.choices)
+      ? page.choices.filter((c) => c && c.url).map((c) => ({ name: c.name || page.name, url: c.url, note: c.note }))
+      : page.url ? [{ name: page.name, url: page.url }] : [];
+  });
+  // 前に選んだ行き先を覚えておく（使えない端末では覚えないだけ）
+  const memory = {
+    get(id) { try { return localStorage.getItem('plaza-choice-' + id); } catch (e) { return null; } },
+    set(id, url) { try { localStorage.setItem('plaza-choice-' + id, url); } catch (e) { /* 保存できなくても動く */ } },
+  };
+
   $('siteName').textContent = siteName;
   $('pageTitle').textContent = document.title = siteName + ' 広場';
 
@@ -26,7 +38,7 @@
     const b = document.createElement('b'); b.textContent = page.name;
     const s = document.createElement('span'); s.textContent = page.description || '';
     a.append(b, s);
-    if (!page.url) { const e = document.createElement('em'); e.textContent = '準備中'; a.append(e); }
+    if (!page.items.length) { const e = document.createElement('em'); e.textContent = '準備中'; a.append(e); }
     li.append(a);
     $('listItems').append(li);
   });
@@ -43,32 +55,55 @@
   let before = null; // 建物に近づく前の視点
   let openedHere = false; // 広場の中から開いたか（戻る操作の行き先が広場か）
 
-  function showRoom(page) {
+  function fillPick(select, page, item, placeholder) {
+    select.replaceChildren();
+    if (placeholder) select.append(new Option(placeholder, '', true, true));
+    page.items.forEach((x, i) => select.append(new Option(x.name, String(i), false, x === item)));
+    if (placeholder) select.options[0].disabled = true;
+  }
+  function showRoom(page, item) {
     current = page;
     if ($('list').open) $('list').close();
+    const items = page.items;
+    if (!item) item = items.length === 1 ? items[0] : items.find((x) => x.url === memory.get(page.id));
+    const many = items.length > 1;
     $('roomTitle').textContent = page.name;
-    $('roomNote').textContent = page.url ? page.note || '' : '';
-    $('roomTab').hidden = !page.url;
-    $('roomSoon').hidden = !!page.url;
+    $('roomNote').textContent = item ? item.note || page.note || '' : '';
+    $('roomTab').hidden = !item;
+    $('roomSoon').hidden = items.length > 0;
     $('roomSoonText').textContent = page.description || '';
-    $('roomLoading').hidden = !page.url;
-    if (page.url) {
-      $('roomTab').href = page.url;
-      if (!frames[page.id]) {
+    $('roomChoose').hidden = !(many && !item);
+    $('roomPick').hidden = !(many && item);
+    $('roomLoading').hidden = !item;
+    if (many) fillPick(item ? $('roomPick') : $('roomChooseSelect'), page, item, item ? '' : '選んでください');
+    const key = item ? page.id + '|' + item.url : '';
+    if (item) {
+      $('roomTab').href = item.url;
+      if (many) memory.set(page.id, item.url);
+      if (!frames[key]) {
         const f = document.createElement('iframe');
-        f.title = page.name;
+        f.title = item.name;
         f.allow = 'clipboard-write; fullscreen';
-        f.src = page.url;
-        f.onload = () => { f.dataset.ready = '1'; if (current === page) $('roomLoading').hidden = true; };
-        frames[page.id] = f;
+        f.src = item.url;
+        f.onload = () => { f.dataset.ready = '1'; if (frames[key] && !frames[key].hidden) $('roomLoading').hidden = true; };
+        frames[key] = f;
         $('roomBody').append(f);
       }
-      if (frames[page.id].dataset.ready) $('roomLoading').hidden = true;
+      if (frames[key].dataset.ready) $('roomLoading').hidden = true;
     }
-    Object.keys(frames).forEach((id) => { frames[id].hidden = id !== page.id; });
-    document.title = page.name + ' | ' + siteName;
+    Object.keys(frames).forEach((k) => { frames[k].hidden = k !== key; });
+    document.title = (many && item ? item.name : page.name) + ' | ' + siteName;
     if (!room.open) room.showModal();
+    if (many && !item) $('roomChooseSelect').focus();
   }
+  // リストボックスで選んだページへ切り替える
+  ['roomPick', 'roomChooseSelect'].forEach((id) => {
+    $(id).onchange = () => {
+      const item = current && current.items[Number($(id).value)];
+      if (item) showRoom(current, item);
+      if (id === 'roomPick') $('roomPick').focus();
+    };
+  });
   function hideRoom() {
     current = null;
     if (room.open) room.close();
@@ -150,7 +185,7 @@
   plaza.buildings.forEach((b) => {
     const a = link(b.page);
     a.textContent = b.page.name;
-    if (!b.page.url) { a.className = 'soon'; const s = document.createElement('small'); s.textContent = '準備中'; a.append(s); }
+    if (!b.page.items.length) { a.className = 'soon'; const s = document.createElement('small'); s.textContent = '準備中'; a.append(s); }
     a.draggable = false;
     a.onpointerenter = () => { b.hot = true; };
     a.onpointerleave = () => { b.hot = false; };

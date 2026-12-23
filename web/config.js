@@ -9,6 +9,9 @@
  * url         … 埋め込むページのURL。'' のままにすると「準備中」になる
  * description … 一覧に出る説明
  * note        … ページを開いたとき上に出るひとこと（不要なら ''）
+ * choices     … 1つの建物に似たページが複数あるときに使う（url の代わりに書く）。
+ *               開いたときにリストボックスで選べる。url が '' のものは一覧に出ない
+ *               { name: 'リストに出る名前', url: 'URL', note: 'ひとこと（省略可）' }
  *
  * 建物ごと消したいときは、その { ... }, をまるごと削除してください。
  */
@@ -39,7 +42,11 @@ window.PLAZA_CONFIG = {
       building: 'factory',
       name: '兵器工場 配置マップ',
       short: '兵器工場',
-      url: '', // 設置したら書く。例: https://example.com/1289-Rin-heiki-Rg/
+      // 似たページが複数あるので、url ではなく choices に並べる（上から順にリストに出る）
+      choices: [
+        { name: '兵器工場 1', url: '' }, // 設置したら書く。例: https://example.com/1289-Rin-heiki-Rg/
+        { name: '兵器工場 2', url: '' },
+      ],
       description: '参戦者の登録と作戦配置',
       note: '',
     },

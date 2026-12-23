@@ -652,7 +652,7 @@
       const g = new T.Group();
       const at = PLACE[page.building];
       const tick = build[page.building](g);
-      if (!page.url) { barrier(g, 3.4, 7.2, true); barrier(g, 7.2, 3.4, false); }
+      if (!page.items.length) { barrier(g, 3.4, 7.2, true); barrier(g, 7.2, 3.4, false); }
       bake(g);
       g.position.set(at[0], 0, at[1]);
       g.userData.page = page;

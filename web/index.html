@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
-  <link rel="stylesheet" href="style.css?v=0.1.1">
+  <link rel="stylesheet" href="style.css?v=0.1.2">
 </head>
 <body>
   <main id="world">
@@ -47,11 +47,16 @@
     <div class="room-bar">
       <button type="button" id="roomClose"><span aria-hidden="true">←</span> 広場へ戻る</button>
       <h2 id="roomTitle"></h2>
+      <select id="roomPick" aria-label="開くページ" hidden></select>
       <p id="roomNote"></p>
       <a id="roomTab" target="_blank" rel="noopener">新しいタブ <span aria-hidden="true">↗</span></a>
     </div>
     <div id="roomBody">
       <p id="roomLoading">読み込んでいます…</p>
+      <div id="roomChoose" hidden>
+        <label for="roomChooseSelect">どのページを開きますか？</label>
+        <select id="roomChooseSelect"></select>
+      </div>
       <div id="roomSoon" hidden>
         <strong>ただいま準備中です</strong>
         <p id="roomSoonText"></p>
@@ -74,8 +79,8 @@
 
   <!-- 設定は毎回最新を読む。config.js を直しても、ここの番号を変える必要はない -->
   <script>document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');</script>
-  <script src="lib/three.plaza.min.js?v=0.1.1"></script>
-  <script src="scene.js?v=0.1.1"></script>
-  <script src="app.js?v=0.1.1"></script>
+  <script src="lib/three.plaza.min.js?v=0.1.2"></script>
+  <script src="scene.js?v=0.1.2"></script>
+  <script src="app.js?v=0.1.2"></script>
 </body>
 </html>
