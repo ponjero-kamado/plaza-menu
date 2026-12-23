@@ -7,10 +7,11 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const siteName = cfg.siteName || '広場';
 
-  // 開ける行き先の一覧。choices があればその中の URL 入りのもの、なければ url
+  // 開ける行き先の一覧。choices があればその中の name と url が両方入っているもの、なければ url
+  const filled = (v) => typeof v === 'string' && v.trim() !== '';
   pages.forEach((page) => {
     page.items = Array.isArray(page.choices)
-      ? page.choices.filter((c) => c && c.url).map((c) => ({ name: c.name || page.name, url: c.url, note: c.note }))
+      ? page.choices.filter((c) => c && filled(c.name) && filled(c.url)).map((c) => ({ name: c.name.trim(), url: c.url.trim(), note: c.note }))
       : page.url ? [{ name: page.name, url: page.url }] : [];
   });
   // 前に選んだ行き先を覚えておく（使えない端末では覚えないだけ）
