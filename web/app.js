@@ -9,7 +9,12 @@
 
   // 開ける行き先の一覧。choices があればその中の name と url が両方入っているもの、なければ url
   const filled = (v) => typeof v === 'string' && v.trim() !== '';
+  // name が空のときに看板・メニュー・一覧に出す名前（建物の種類ごと）
+  const DEFAULT_NAME = { blog: 'ブログ', command: '司令部', factory: '兵器工場', map: 'マップ管理', chat: 'チャット', memo: 'メモ帳' };
   pages.forEach((page) => {
+    const name = filled(page.name) ? page.name.trim() : filled(page.short) ? page.short.trim() : DEFAULT_NAME[page.building] || page.id;
+    page.short = filled(page.short) ? page.short.trim() : name;
+    page.name = name;
     page.items = Array.isArray(page.choices)
       ? page.choices.filter((c) => c && filled(c.name) && filled(c.url)).map((c) => ({ name: c.name.trim(), url: c.url.trim(), note: c.note }))
       : page.url ? [{ name: page.name, url: page.url }] : [];
