@@ -29,11 +29,11 @@ window.PLAZA_CONFIG = {
     {
       id: 'command',
       building: 'command',
-      name: '', // 設置したら書く。例: #1289 司令部
-      short: '', // 設置したら書く。例: 司令部
-      url: '', // 設置したら書く。例: https://example.com/1289/index.html
-      description: '王国管理ダッシュボード',
-      note: 'Discordログインは「新しいタブ」で開いてください',
+      name: '王国ルール',
+      short: '王国ルール',
+      url: 'https://example.com/1289-rules/', // 王国ルールのページを置いた場所
+      description: '#1289 のサーバールール',
+      note: '',
     },
     {
       id: 'factory',
