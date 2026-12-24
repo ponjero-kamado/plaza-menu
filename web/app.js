@@ -395,6 +395,39 @@
     else plaza.buildings.forEach((b) => b.label.classList.toggle('hover', !!b.hot));
     plaza.renderer.render(plaza.scene, plaza.camera);
   }
-  view.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fallback(); });
+  // タブに戻ったとき・復元されたときに描き直す（Androidでcanvasが消える対策）
+  function resume() {
+    prev = performance.now();
+    dirty = true;
+    resize();
+    plaza.renderer.shadowMap.needsUpdate = true;
+  }
+  addEventListener('pageshow', resume);
+  addEventListener('focus', resume);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') resume();
+  });
+  let lostTimer = 0;
+  view.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault(); // 復旧を許可する
+    toast('描画を復旧中…');
+    clearTimeout(lostTimer);
+    lostTimer = setTimeout(() => {
+      // 復旧しなければ1回だけ読み直す（無限ループ防止）
+      const last = Number(sessionStorage.getItem('plaza-reloaded') || 0);
+      if (Date.now() - last > 60000) {
+        sessionStorage.setItem('plaza-reloaded', String(Date.now()));
+        location.reload();
+      } else fallback();
+    }, 3000);
+  });
+  view.addEventListener('webglcontextrestored', () => {
+    clearTimeout(lostTimer);
+    plaza.scene.traverse((o) => {
+      if (o.material) (Array.isArray(o.material) ? o.material : [o.material])
+        .forEach((m) => { m.needsUpdate = true; });
+    });
+    resume();
+  });
   requestAnimationFrame((t) => { prev = t - 20; frame(t); $('loading').classList.add('done'); route(); });
 })();
