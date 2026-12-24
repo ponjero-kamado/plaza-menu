@@ -539,6 +539,29 @@
     });
   }
 
+  // ニュース局 = スケート場に放送ブース・アンテナ・看板を足したもの
+  build.news = function (g) {
+    const tick = rink(g);
+    // 放送ブース（リンクの右奥）
+    box(g, 4.2, 3.2, 3, C.purple, 4.6, 0.5, -4.4, 0.3);
+    box(g, 4.6, 0.4, 3.4, C.navyDark, 4.6, 3.7, -4.4, 0.12);
+    box(g, 3.2, 1.1, 0.2, glow('#ff4a5a', 0.6), 4.6, 1.7, -2.95, 0.05);
+    decal(g, 3, 1, 'z', 4.6, 2.25, -2.83, (c, w, h) => text(c, 'ON AIR', w / 2, h / 2, 0.62, '#ffffff'));
+    cyl(g, 0.12, 0.16, 4.2, C.iron, 4.6, 4.1, -4.4, 10);
+    const dish = new T.Group();
+    add(dish, new T.SphereGeometry(1.2, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2.6), mat(C.snow, { side: T.DoubleSide }), 0, 0, 0).rotation.x = Math.PI;
+    ball(dish, 0.2, C.red, 0, -0.9, 0);
+    dish.position.set(4.6, 8.6, -4.4);
+    dish.rotation.set(-0.6, 0, 0.5);
+    g.add(live(dish));
+    // NEWS の看板（リンクの左）
+    box(g, 0.3, 2.2, 0.3, C.iron, -6.2, 0.5, 2.2, 0.05);
+    box(g, 0.3, 2.2, 0.3, C.iron, -6.2, 0.5, 5.8, 0.05);
+    box(g, 0.4, 2, 4.4, C.navy, -6.2, 2.6, 4, 0.15);
+    decal(g, 4, 1.7, 'x', -5.98, 3.6, 4, (c, w, h) => text(c, 'NEWS', w / 2, h / 2, 1.05, C.gold));
+    return (t) => { tick(t); dish.rotation.y = Math.sin(t * 0.6) * 0.8; };
+  };
+
   function gate(g) {
     box(g, 15, 0.5, 15, C.snow, 0, 0, 0, 0.25);
     box(g, 6, 0.1, 15, C.stone, 0, 0.48, 0, 0.03);
@@ -605,9 +628,9 @@
 
   // ---------- 全体 ----------
   // 区画の中心（建物の種類ごと）
-  const PLACE = { command: [-16.5, -16.5], blog: [-16.5, 0], factory: [0, -16.5], map: [0, 16.5], chat: [-16.5, 16.5], memo: [16.5, 0] };
-  const TOP = { command: 10.4, blog: 10.4, factory: 9.6, map: 11.4, chat: 14, memo: 11.4 };
-  const COLOR = { command: C.navy, blog: C.red, factory: C.orange, map: C.green, chat: C.cyan, memo: C.pink };
+  const PLACE = { command: [-16.5, -16.5], blog: [-16.5, 0], factory: [0, -16.5], map: [0, 16.5], chat: [-16.5, 16.5], memo: [16.5, 0], news: [16.5, -16.5] };
+  const TOP = { command: 10.4, blog: 10.4, factory: 9.6, map: 11.4, chat: 14, memo: 11.4, news: 10.5 };
+  const COLOR = { command: C.navy, blog: C.red, factory: C.orange, map: C.green, chat: C.cyan, memo: C.pink, news: C.purple };
 
   window.createPlaza = function (canvas, pages, low) {
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
@@ -662,12 +685,13 @@
     });
     // 使っていない区画は林にする
     Object.keys(PLACE).forEach((k) => {
-      if (buildings.some((b) => b.type === k)) return;
+      if (k === 'news' || buildings.some((b) => b.type === k)) return; // news の区画は空いていてもスケート場にする
       const p = PLACE[k];
       for (let i = 0; i < 9; i++) tree(stat, p[0] - 5 + (i % 3) * 5, p[1] - 5 + Math.floor(i / 3) * 5, 0.8 + (i * 7 % 5) * 0.15);
     });
 
-    const r = new T.Group(); r.position.set(16.5, 0, -16.5); ticks.push(rink(r)); bake(r); scene.add(r);
+    // ニュース局を使わないときは、飾りのスケート場だけを置く
+    if (!buildings.some((b) => b.type === 'news')) { const r = new T.Group(); r.position.set(16.5, 0, -16.5); ticks.push(rink(r)); bake(r); scene.add(r); }
     const e = new T.Group(); e.position.set(16.5, 0, 16.5); gate(e); bake(e); scene.add(e);
     const fires = [];
     e.children.forEach((o) => { if (o.userData.live && o.children.length === 3) fires.push(o); });

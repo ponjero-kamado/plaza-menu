@@ -10,7 +10,7 @@
   // 開ける行き先の一覧。choices があればその中の name と url が両方入っているもの、なければ url
   const filled = (v) => typeof v === 'string' && v.trim() !== '';
   // name が空のときに看板・メニュー・一覧に出す名前（建物の種類ごと）
-  const DEFAULT_NAME = { blog: 'ブログ', command: '司令部', factory: '兵器工場', map: 'マップ管理', chat: 'チャット', memo: 'メモ帳' };
+  const DEFAULT_NAME = { blog: 'ブログ', command: '司令部', factory: '兵器工場', map: 'マップ管理', chat: 'チャット', memo: 'メモ帳', news: 'ニュース局' };
   pages.forEach((page) => {
     const name = filled(page.name) ? page.name.trim() : filled(page.short) ? page.short.trim() : DEFAULT_NAME[page.building] || page.id;
     page.short = filled(page.short) ? page.short.trim() : name;
@@ -89,7 +89,7 @@
       if (!frames[key]) {
         const f = document.createElement('iframe');
         f.title = item.name;
-        f.allow = 'clipboard-write; fullscreen';
+        f.allow = 'clipboard-write; fullscreen; autoplay; encrypted-media; picture-in-picture';
         f.src = item.url;
         f.onload = () => { f.dataset.ready = '1'; if (frames[key] && !frames[key].hidden) $('roomLoading').hidden = true; };
         frames[key] = f;
@@ -176,7 +176,7 @@
   const view = $('view');
   try {
     // 看板の文字に使うフォントを待つ（つながらないときは2.5秒であきらめる）
-    const chars = '1289広場日報兵器ようこそへひとことメモ了解!GUILD BLOG';
+    const chars = '1289広場日報兵器ようこそへひとことメモ了解!GUILD BLOG NEWS ON AIR';
     await Promise.race([document.fonts.load('20px "Dela Gothic One"', chars), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
     plaza = window.createPlaza(view, pages, Math.min(screen.width, screen.height) < 700);
   } catch (e) {

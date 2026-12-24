@@ -3,9 +3,10 @@
  * ふだん書き換えるのは、このファイルだけです。文字コードは UTF-8 のまま保存してください。
  *
  * id          … アドレスの末尾に付く名前（半角英数字）。例: .../plaza/#blog
- * building    … 建物の種類。blog / command / factory / map / chat / memo（1種類につき1つ）
+ * building    … 建物の種類。blog / command / factory / map / chat / memo / news（1種類につき1つ）
  * name        … 看板と一覧に出る名前。'' のときは short、それも '' なら建物の種類の名前
- *               （blog=ブログ、command=司令部、factory=兵器工場、map=マップ管理、chat=チャット、memo=メモ帳）
+ *               （blog=ブログ、command=司令部、factory=兵器工場、map=マップ管理、chat=チャット、memo=メモ帳、
+ *                 news=ニュース局。news はスケート場の場所に建つ）
  * short       … 画面上部のメニューに出る短い名前。'' のときは name と同じ
  * url         … 埋め込むページのURL。'' のままにすると「準備中」になる
  * description … 一覧に出る説明
@@ -73,6 +74,15 @@ window.PLAZA_CONFIG = {
       short: '', //  設置したら書く。例: メモ帳
       url: '', // 設置したら書く。例: 'https://example.com/memo-board/'
       description: '名前とメモを書き残す掲示板',
+      note: '',
+    },
+    {
+      id: 'news',
+      building: 'news', // スケート場の場所
+      name: 'ニュース局',
+      short: 'ニュース局',
+      url: 'https://example.com/1289-news/', // ニュース局のページを置いた場所
+      description: '日付ごとのニュース動画',
       note: '',
     },
   ],

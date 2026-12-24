@@ -254,7 +254,7 @@ dialog::backdrop { background: rgb(23 38 61 / .45); }
 #loading.done { opacity: 0; visibility: hidden; }
 .noscript { position: fixed; inset: 0; z-index: 11; margin: 0; display: grid; place-items: center; padding: 24px; background: #fff; }
 
-@media (max-width: 860px) {
+@media (max-width: 1240px) { /* 項目が増えたので、ロゴと重なる幅では隠す */
   #menu { display: none; }
 }
 @media (max-width: 640px) {
