@@ -227,7 +227,12 @@
       [0.35, 0.7, 1.05].forEach((r) => { c.beginPath(); c.arc(4.6, h / 2, r, 0, 7); c.stroke(); });
       c.beginPath(); c.moveTo(4.6, h / 2); c.lineTo(5.3, 0.65); c.stroke();
     }, { emissive: '#ffffff', emissiveIntensity: 0.12 });
-    [['z', -1.6, 1.74], ['x', 1.74, -1.6]].forEach((s) => decal(g, 5.8, 2.6, s[0], s[1], 8.3, s[2], (c, w, h) => text(c, '1289', w / 2, h / 2, 2.1, C.gold)));
+    // 屋上の看板の文字（config.js の emblem）。空なら看板を出さない。長いときは幅に収まるよう小さくする
+    if (EMBLEM) [['z', -1.6, 1.74], ['x', 1.74, -1.6]].forEach((s) => decal(g, 5.8, 2.6, s[0], s[1], 8.3, s[2], (c, w, h) => {
+      c.font = '2.1px "Dela Gothic One", "BIZ UDPGothic", sans-serif';
+      const size = Math.min(2.1, (2.1 * w * 0.9) / Math.max(c.measureText(EMBLEM).width, 0.01));
+      text(c, EMBLEM, w / 2, h / 2, size, C.gold);
+    }));
     const dish = new T.Group();
     const bowl = add(dish, new T.SphereGeometry(1.35, 24, 12, 0, 7, 0, 1.15), mat(C.snow, { side: T.DoubleSide }), 0, 0.1, 0);
     bowl.rotation.x = 2.1;
@@ -627,12 +632,16 @@
   }
 
   // ---------- 全体 ----------
+  // 屋上の看板に出す文字。createPlaza の options.emblem で決まる
+  let EMBLEM = '';
+
   // 区画の中心（建物の種類ごと）
   const PLACE = { command: [-16.5, -16.5], blog: [-16.5, 0], factory: [0, -16.5], map: [0, 16.5], chat: [-16.5, 16.5], memo: [16.5, 0], news: [16.5, -16.5] };
   const TOP = { command: 10.4, blog: 10.4, factory: 9.6, map: 11.4, chat: 14, memo: 11.4, news: 10.5 };
   const COLOR = { command: C.navy, blog: C.red, factory: C.orange, map: C.green, chat: C.cyan, memo: C.pink, news: C.purple };
 
-  window.createPlaza = function (canvas, pages, low) {
+  window.createPlaza = function (canvas, pages, low, options) {
+    EMBLEM = (options && typeof options.emblem === 'string') ? options.emblem.trim() : '';
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;

@@ -176,9 +176,9 @@
   const view = $('view');
   try {
     // 看板の文字に使うフォントを待つ（つながらないときは2.5秒であきらめる）
-    const chars = '1289広場日報兵器ようこそへひとことメモ了解!GUILD BLOG NEWS ON AIR';
+    const chars = '広場日報兵器ようこそへひとことメモ了解!GUILD BLOG NEWS ON AIR' + (cfg.emblem || '') + pages.map((p) => p.name + p.short).join('');
     await Promise.race([document.fonts.load('20px "Dela Gothic One"', chars), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
-    plaza = window.createPlaza(view, pages, Math.min(screen.width, screen.height) < 700);
+    plaza = window.createPlaza(view, pages, Math.min(screen.width, screen.height) < 700, { emblem: cfg.emblem || '' });
   } catch (e) {
     console.error(e);
     plaza = null;

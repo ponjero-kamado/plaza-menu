@@ -1,0 +1,2 @@
+# 自分のサイト用の設定はリポジトリに入れない(web/config.sample.js をコピーして作る)
+web/config.js
